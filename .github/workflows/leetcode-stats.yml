@@ -8,12 +8,18 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: leetcode-stats
+  cancel-in-progress: false
+
 jobs:
   update-stats:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Fetch LeetCode stats and save leetcode.json
         env:
@@ -22,6 +28,15 @@ jobs:
           node -e '
             const fs = require("fs");
             const user = process.env.LC_USER;
+
+            let previous = null;
+            if (fs.existsSync("leetcode.json")) {
+              try {
+                previous = JSON.parse(fs.readFileSync("leetcode.json", "utf8"));
+              } catch (_) {
+                previous = null;
+              }
+            }
 
             async function run() {
               const query = `
@@ -38,62 +53,99 @@ jobs:
                 }
               `;
 
-              let data = null;
+              let stats = null;
 
               // 1. Try official LeetCode GraphQL
               try {
                 const res = await fetch("https://leetcode.com/graphql", {
                   method: "POST",
-                  headers: { "Content-Type": "application/json", "Referer": "https://leetcode.com" },
+                  headers: {
+                    "Content-Type": "application/json",
+                    "Referer": "https://leetcode.com"
+                  },
                   body: JSON.stringify({ query, variables: { username: user } })
                 });
                 const json = await res.json();
                 const ac = json?.data?.matchedUser?.submitStats?.acSubmissionNum;
                 if (ac) {
                   const get = (d) => ac.find(x => x.difficulty === d)?.count || 0;
-                  data = {
+                  stats = {
                     username: user,
                     totalSolved: get("All"),
                     easySolved: get("Easy"),
                     mediumSolved: get("Medium"),
                     hardSolved: get("Hard"),
                     contestRating: Math.round(json?.data?.userContestRanking?.rating || 0),
-                    globalRanking: json?.data?.userContestRanking?.globalRanking || 0,
-                    updatedAt: new Date().toISOString()
+                    globalRanking: json?.data?.userContestRanking?.globalRanking || 0
                   };
                 }
-              } catch (e) { console.log("GraphQL failed:", e.message); }
+              } catch (e) {
+                console.log("GraphQL failed:", e.message);
+              }
 
-              // 2. Fallback API if GraphQL fails
-              if (!data) {
+              // 2. Fallback API if GraphQL fails (preserve previous contestRating)
+              if (!stats) {
                 try {
                   const res = await fetch(`https://leetcode-stats-api.herokuapp.com/${user}`);
                   const json = await res.json();
                   if (json.status === "success") {
-                    data = {
+                    stats = {
                       username: user,
                       totalSolved: json.totalSolved || 0,
                       easySolved: json.easySolved || 0,
                       mediumSolved: json.mediumSolved || 0,
                       hardSolved: json.hardSolved || 0,
-                      contestRating: 0,
-                      globalRanking: json.ranking || 0,
-                      updatedAt: new Date().toISOString()
+                      contestRating: previous?.contestRating ?? 0,
+                      globalRanking: json.ranking || 0
                     };
                   }
-                } catch (e) { console.log("Fallback failed:", e.message); }
+                } catch (e) {
+                  console.log("Fallback failed:", e.message);
+                }
               }
 
-              if (!data) throw new Error("All LeetCode API sources failed");
-              fs.writeFileSync("leetcode.json", JSON.stringify(data, null, 2));
-              console.log("Saved leetcode.json:", data);
+              if (!stats) throw new Error("All LeetCode API sources failed");
+
+              const prevComparable = previous
+                ? {
+                    username: previous.username,
+                    totalSolved: previous.totalSolved,
+                    easySolved: previous.easySolved,
+                    mediumSolved: previous.mediumSolved,
+                    hardSolved: previous.hardSolved,
+                    contestRating: previous.contestRating,
+                    globalRanking: previous.globalRanking
+                  }
+                : null;
+
+              const changed = JSON.stringify(prevComparable) !== JSON.stringify(stats);
+              fs.writeFileSync("leetcode.json.candidate", JSON.stringify({
+                ...stats,
+                updatedAt: changed ? new Date().toISOString() : (previous?.updatedAt || new Date().toISOString())
+              }, null, 2) + "\n");
+
+              fs.writeFileSync("stats_changed.flag", changed ? "1" : "0");
+              console.log(changed ? "Stats changed:" : "No stat changes:", stats);
             }
+
             run();
           '
 
       - name: Commit and push leetcode.json
         run: |
+          if [ "$(cat stats_changed.flag)" != "1" ]; then
+            echo "No stat changes — skipping commit."
+            rm -f leetcode.json.candidate stats_changed.flag
+            exit 0
+          fi
+
+          mv leetcode.json.candidate leetcode.json
+          rm -f stats_changed.flag
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add leetcode.json
-          git diff --staged --quiet || (git commit -m "chore: update LeetCode stats" && git push)
+          git commit -m "chore: update LeetCode stats"
+          git pull --rebase origin main
+          git push origin main
