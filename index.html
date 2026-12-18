@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ashwani Singh Chouhan — Software Engineer Portfolio</title>
+<meta name="description" content="Portfolio of Ashwani Singh Chouhan, B.Tech CSE student aspiring to be a Software Development Engineer.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root, [data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --surface-hover: #f1f5f9;
+  --ink: #0f172a;
+  --muted: #475569;
+  --subtle: #64748b;
+  --border: #e2e8f0;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --accent-ink: #1d4ed8;
+  --on-accent: #ffffff;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+[data-theme="dark"] {
+  --bg: #0b0f19;
+  --surface: #111827;
+  --surface-hover: #1e293b;
+  --ink: #f8fafc;
+  --muted: #94a3b8;
+  --subtle: #64748b;
+  --border: #1e293b;
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.12);
+  --accent-ink: #60a5fa;
+  --on-accent: #ffffff;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.65 "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+.mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+.wrap { max-width: 1024px; margin: 0 auto; padding: 0 24px; }
+a { color: var(--accent-ink); text-decoration: none; font-weight: 500; transition: opacity .15s, color .15s; }
+a:hover { text-decoration: underline; text-underline-offset: 4px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+/* Navigation */
+nav {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+nav .wrap {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 14px; padding-bottom: 14px; gap: 16px; flex-wrap: wrap;
+}
+.brand { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+.brand:hover { text-decoration: none; }
+nav ul { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; align-items: center; }
+nav li a {
+  color: var(--muted); font-size: 0.9rem; font-weight: 500;
+  padding: 6px 10px; border-radius: 6px; transition: background .15s, color .15s;
+}
+nav li a:hover, nav li a.on { background: var(--surface-hover); color: var(--ink); text-decoration: none; }
+.theme-toggle {
+  background: var(--surface); border: 1px solid var(--border); color: var(--ink);
+  font: 500 0.85rem "Inter", sans-serif; padding: 6px 12px; border-radius: 6px;
+  cursor: pointer; transition: background .15s;
+}
+.theme-toggle:hover { background: var(--surface-hover); }
+
+/* Hero */
+.hero {
+  display: grid; grid-template-columns: 1fr 220px; gap: 48px;
+  align-items: center; padding: 88px 0 72px;
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.82rem; font-weight: 600; color: var(--accent-ink);
+  background: var(--accent-soft); padding: 4px 12px; border-radius: 999px;
+  margin-bottom: 18px; letter-spacing: 0.01em;
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700;
+  letter-spacing: -0.035em; line-height: 1.08; margin: 0 0 16px;
+}
+.lede { color: var(--muted); font-size: 1.08rem; max-width: 38em; margin: 0 0 28px; }
+.btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 20px; font-size: 0.94rem; font-weight: 600;
+  border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--ink); text-decoration: none;
+  transition: background .15s, border-color .15s, box-shadow .15s;
+}
+.btn:hover { background: var(--surface-hover); text-decoration: none; }
+.btn.primary {
+  background: var(--accent); border-color: var(--accent); color: var(--on-accent);
+}
+.btn.primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
+
+/* Clean, static photo avatar */
+.photo, .photo:hover, .photo::before, .photo::after {
+  animation: none !important; transition: none !important; transform: none !important;
+}
+.photo {
+  position: relative; width: 220px; height: 220px; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--border);
+  box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center;
+  font-size: 3.2rem; font-weight: 700; letter-spacing: -0.04em; color: var(--muted);
+  overflow: hidden; justify-self: center;
+}
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Sections */
+section { padding: 64px 0; border-top: 1px solid var(--border); }
+h2 { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.025em; margin: 0 0 6px; }
+h3.subhead { font-size: 1.1rem; font-weight: 600; margin: 32px 0 14px; color: var(--ink); }
+.sub { color: var(--muted); font-size: 0.98rem; margin: 0 0 28px; }
+
+/* Grids & Cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 24px;
+  display: flex; flex-direction: column;
+  transition: border-color .15s, box-shadow .15s;
+}
+.card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); box-shadow: var(--shadow); }
+.card h3 { margin: 0 0 8px; font-size: 1.12rem; font-weight: 600; letter-spacing: -0.015em; }
+.card p { margin: 0 0 16px; color: var(--muted); font-size: 0.94rem; flex-grow: 1; }
+.card-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; }
+
+/* Chips & Pills */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.chip {
+  display: inline-block; background: var(--bg); border: 1px solid var(--border);
+  color: var(--muted); padding: 4px 12px; border-radius: 6px;
+  font-size: 0.85rem; font-weight: 500;
+}
+.chip.lg { padding: 7px 14px; font-size: 0.9rem; color: var(--ink); }
+.pill {
+  display: inline-block; align-self: flex-start;
+  background: var(--accent-soft); color: var(--accent-ink);
+  padding: 2px 10px; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.03em; margin-bottom: 10px;
+}
+
+/* Stats */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+.stat {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px;
+}
+.stat b { display: block; font-size: 1.85rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 4px; }
+.stat span { font-size: 0.88rem; color: var(--muted); }
+
+/* Badges */
+.badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.badge {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px;
+  display: flex; flex-direction: column; gap: 6px;
+  transition: border-color .15s;
+}
+.badge:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.badge strong { font-size: 0.94rem; font-weight: 600; line-height: 1.35; }
+.badge small { color: var(--subtle); font-size: 0.82rem; }
+.badge a { font-size: 0.84rem; margin-top: auto; padding-top: 4px; }
+
+/* Experience */
+.timeline { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.item { padding: 20px 24px; border-bottom: 1px solid var(--border); }
+.item:last-child { border-bottom: 0; }
+.item-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.item h3 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+.item .org { font-size: 0.88rem; color: var(--accent-ink); font-weight: 500; }
+.item p { margin: 6px 0 0; color: var(--muted); font-size: 0.94rem; }
+
+.note { color: var(--subtle); font-size: 0.88rem; margin-top: 14px; }
+footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--subtle); font-size: 0.88rem; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+/* Subtle scroll reveal */
+.rv { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+.rv.in { opacity: 1; transform: none; }
+
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding: 56px 0 48px; gap: 28px; }
+  .photo { width: 150px; height: 150px; order: -1; font-size: 2.5rem; justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .rv { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#about">Ashwani Singh Chouhan</a>
+    <ul>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#practice">Problem Solving</a></li>
+      <li><a href="#credentials">Credentials</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><button class="theme-toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">Dark</button></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero" id="about">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> Open to SDE Internships</div>
+      <h1>Ashwani Singh Chouhan</h1>
+      <p class="lede">Second-year B.Tech Computer Science &amp; Engineering student focused on Data Structures, Algorithms, and building practical software from scratch.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn" href="https://github.com/Ashwanisinghchouhan1" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/ashwani-singh-chouhan-aaa969384" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="photo" role="img" aria-label="Profile photo of Ashwani Singh Chouhan">
+      AS<img src="https://media.licdn.com/dms/image/v2/D5635AQFKlpWN3i4ztg/profile-framedphoto-shrink_800_800/B56aDbj14aIQAc-/0/1790390001628?e=1798210800&v=beta&t=rSQNKTbnTu4qyfr2blUHTgLmPcWRJDIaJJuksjeDDjQ" alt="" onerror="this.remove()">
+    </div>
+  </header>
+
+  <section id="skills">
+    <h2 class="rv">Technical Skills</h2>
+    <p class="sub rv">Languages, core CS fundamentals, and tools I work with.</p>
+    <div class="chips rv" id="chips"></div>
+  </section>
+
+  <section id="projects">
+    <h2 class="rv">Projects</h2>
+    <p class="sub rv">Selected projects built from scratch to strengthen core engineering fundamentals.</p>
+    <div class="grid rv">
+      <div class="card">
+        <h3>Social Network Recommender</h3>
+        <p>Loads user and page data from JSON files, cleans the graph relationships, and generates “People You May Know” and “Pages You Might Like” recommendations using core Python logic.</p>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">JSON</span><span class="chip">Graphs</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://github.com/Ashwanisinghchouhan1/Social_network_recommender" target="_blank" rel="noopener">View source code →</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Movie Recommendation System</h3>
+        <p>A recommendation engine written from scratch without relying on black-box ML libraries, focusing on data processing and similarity logic.</p>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">NumPy</span><span class="chip">Pandas</span><span class="chip">Matplotlib</span>
+        </div>
+        <div class="card-footer">
+          <a href="https://github.com/Ashwanisinghchouhan1" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="github" hidden>
+    <h2 class="rv">Latest on GitHub</h2>
+    <p class="sub rv">Recently updated public repositories synced directly from GitHub.</p>
+    <div class="stats rv" id="gh-stats"></div>
+    <div class="grid rv" id="gh-repos" style="margin-top:20px"></div>
+  </section>
+
+  <section id="practice">
+    <h2 class="rv">Problem Solving</h2>
+    <p class="sub rv">Competitive programming and daily DSA practice on LeetCode.</p>
+    <div class="stats rv">
+      <div class="stat"><b class="mono" id="lc-total" data-n="232">232</b><span>Problems solved</span></div>
+      <div class="stat"><b class="mono" id="lc-rating" data-n="1807">1807</b><span>Contest rating (7 contests)</span></div>
+      <div class="stat"><b>Knight</b><span>LeetCode badge</span></div>
+      <div class="stat"><b class="mono" data-n="100" data-s="d">100d</b><span>Streak badge, 2026</span></div>
+    </div>
+    <p class="note rv" id="lc-breakdown">Syncs automatically via <span class="mono">./leetcode.json</span> when hosted on GitHub Pages.</p>
+  </section>
+
+  <section id="credentials">
+    <h2 class="rv">Credentials &amp; Badges</h2>
+    <p class="sub rv">Verified Google Cloud badges and hackathon recognition.</p>
+
+    <div class="stats rv">
+      <div class="stat"><b class="mono">7</b><span>Google Cloud badges (Credly)</span></div>
+      <div class="stat"><b class="mono">1,606</b><span>Google Skills points • Silver League</span></div>
+    </div>
+
+    <h3 class="subhead rv">Google Cloud Developer Program — 7 Badges</h3>
+    <p class="note rv" style="margin:0 0 16px">
+      <a href="https://www.skills.google/public_profiles/2e071932-57c6-4cf9-b8e4-e57184b93afc" target="_blank" rel="noopener">View public Google Skills profile →</a>
+    </p>
+    <div class="badge-grid rv" id="gcp-badges"></div>
+
+    <h3 class="subhead rv">Certificates</h3>
+    <div class="grid rv">
+      <div class="card">
+        <span class="pill">NATIONAL FINALIST • 27TH RANK</span>
+        <h3>CodeNexus India 2026 — Certificate of Merit</h3>
+        <p>We Code Coders (Title Sponsor: Inkloom) • Issued Nov 28, 2026<br>
+        <span class="mono" style="font-size:0.84rem">Team: CHOUHANASHWANISINGH840 • ID: CNX-825CMB</span></p>
+        <div class="card-footer">
+          <a href="https://wecodecoders.in/verify/CNX-825CMB" target="_blank" rel="noopener">Verify credential →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2 class="rv">Leadership &amp; Experience</h2>
+    <p class="sub rv">Campus leadership and student developer community roles.</p>
+    <div class="timeline rv">
+      <div class="item">
+        <div class="item-head">
+          <h3>Campus Lead</h3>
+          <span class="org">Cloud Junction</span>
+        </div>
+        <p>Representing Cloud Junction at SMCET and leading outreach for its flagship CloudQuest event.</p>
+      </div>
+      <div class="item">
+        <div class="item-head">
+          <h3>Student Partner (ISP)</h3>
+          <span class="org">Internshala</span>
+        </div>
+        <p>Promoting internship and skill-development programs among students on campus.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="rv">Get in Touch</h2>
+    <p class="sub rv">Open to SDE internships, collaborative projects, and developer community initiatives.</p>
+    <div class="btns rv">
+      <a class="btn primary" href="https://www.linkedin.com/in/ashwani-singh-chouhan-aaa969384" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      <a class="btn" href="https://github.com/Ashwanisinghchouhan1" target="_blank" rel="noopener">Follow on GitHub</a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ashwani Singh Chouhan</span>
+    <span>Built with clean HTML, CSS &amp; JS</span>
+  </div>
+</footer>
+
+<script>
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Theme toggle (Light / Dark)
+const root = document.documentElement;
+const themeBtn = document.getElementById("themeBtn");
+function setTheme(t) {
+  root.dataset.theme = t;
+  themeBtn.textContent = t === "dark" ? "Light" : "Dark";
+  try { localStorage.setItem("portfolio-theme", t); } catch (_) {}
+}
+themeBtn.addEventListener("click", () => {
+  setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+});
+let savedT;
+try { savedT = localStorage.getItem("portfolio-theme"); } catch (_) {}
+setTheme(savedT || "light");
+
+// Skills
+const skills = ["C++", "Python", "Data Structures & Algorithms", "OOP", "DBMS", "NumPy", "Pandas", "Matplotlib", "Seaborn", "JSON", "Git & GitHub", "Google Cloud"];
+const chips = document.getElementById("chips");
+skills.forEach(s => {
+  const e = document.createElement("span");
+  e.className = "chip lg";
+  e.textContent = s;
+  chips.appendChild(e);
+});
+
+// 7 Google Cloud Badges (Credly)
+const gcpBadges = [
+  { title: "Configure Service Accounts and IAM Roles", track: "Google Cloud Skills Boost", url: "https://www.credly.com/badges/44fcfdd2-8c59-4f48-a7c4-414b68cc2ecd" },
+  { title: "Create Your First Gemini Enterprise", track: "Google Cloud Skills Boost", url: "https://www.credly.com/badges/31358d30-d9ad-4718-b642-9b5e5f69abcd" },
+  { title: "Implement Speech and Language Solutions with API", track: "Google Cloud Skills Boost", url: "https://www.credly.com/badges/a7c46504-8aea-4059-b7b5-f62bcce053ac" },
+  { title: "Store, Process, and Manage Data on Cloud", track: "Google Cloud Skills Boost", url: "https://www.credly.com/badges/7c29a3b8-3b57-47e1-9e0a-13b97449a652" },
+  { title: "The Basics of Google Cloud Computing", track: "Google Cloud Skills Boost", url: "https://www.credly.com/badges/f3946dee-3be7-4fff-81d2-e010b6551cce" },
+  { title: "Google Cloud Speech API", track: "Google Cloud Skills Boost", url: "https://www.credly.com/badges/c9931dfe-233d-4c80-82c7-992401a7bd6c" },
+  { title: "Google Cloud Skill Badge #7", track: "Google Cloud Skills Boost", url: "https://www.credly.com/badges/8c197a61-7727-4ec0-8614-82b647dde5a2" }
+];
+const badgeBox = document.getElementById("gcp-badges");
+badgeBox.innerHTML = "";
+gcpBadges.forEach((b, i) => {
+  const el = document.createElement("div");
+  el.className = "badge";
+  el.innerHTML = `<span class="pill">BADGE #${i + 1}</span><strong>${b.title}</strong><small>${b.track}</small><a href="${b.url}" target="_blank" rel="noopener">Verify on Credly →</a>`;
+  badgeBox.appendChild(el);
+});
+
+// Subtle scroll reveal
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add("in");
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll(".rv").forEach(e => io.observe(e));
+
+// Active nav link
+const navLinks = [...document.querySelectorAll("nav li a")];
+const sections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+addEventListener("scroll", () => {
+  let cur = 0;
+  sections.forEach((s, i) => { if (s.getBoundingClientRect().top < 140) cur = i; });
+  navLinks.forEach((a, i) => a.classList.toggle("on", i === cur));
+}, { passive: true });
+
+// Free self-hosted LeetCode sync (./leetcode.json)
+(async function () {
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 5000);
+    const res = await fetch("./leetcode.json", { cache: "no-store", signal: ctl.signal });
+    clearTimeout(timer);
+    if (!res.ok) return;
+    const d = await res.json();
+    if (typeof d.totalSolved !== "number") return;
+
+    document.getElementById("lc-total").textContent = d.totalSolved;
+    if (typeof d.contestRating === "number") {
+      document.getElementById("lc-rating").textContent = d.contestRating;
+    }
+    const parts = [];
+    if (typeof d.easySolved === "number") parts.push(d.easySolved + " Easy");
+    if (typeof d.mediumSolved === "number") parts.push(d.mediumSolved + " Medium");
+    if (typeof d.hardSolved === "number") parts.push(d.hardSolved + " Hard");
+    const updated = d.updatedAt ? " • Updated " + new Date(d.updatedAt).toLocaleDateString() : "";
+    document.getElementById("lc-breakdown").textContent =
+      (parts.length ? "Breakdown: " + parts.join(", ") + "." : "") + updated;
+  } catch (_) {}
+})();
+
+// Live GitHub repos
+const GITHUB_USERNAME = "Ashwanisinghchouhan1";
+(async function () {
+  try {
+    const [u, r] = await Promise.all([
+      fetch("https://api.github.com/users/" + GITHUB_USERNAME).then(x => x.json()),
+      fetch("https://api.github.com/users/" + GITHUB_USERNAME + "/repos?per_page=100&sort=pushed").then(x => x.json())
+    ]);
+    if (!Array.isArray(r) || typeof u.public_repos !== "number") return;
+    const st = document.getElementById("gh-stats");
+    [[u.public_repos, "Public repositories"], [u.followers, "Followers"]].forEach(([n, l]) => {
+      const d = document.createElement("div");
+      d.className = "stat";
+      d.innerHTML = `<b class="mono">${n}</b><span>${l}</span>`;
+      st.appendChild(d);
+    });
+    const repos = r.filter(x => !x.fork).sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at)).slice(0, 4);
+    const box = document.getElementById("gh-repos");
+    repos.forEach(x => {
+      const c = document.createElement("div");
+      c.className = "card";
+      const title = x.name.replace(/[-_]/g, " ");
+      const lang = x.language ? `<span class="chip">${x.language}</span>` : "";
+      c.innerHTML = `<h3>${title}</h3><p>${x.description || "Repository on GitHub."}</p><div class="chips">${lang}</div><div class="card-footer"><a href="${x.html_url}" target="_blank" rel="noopener">View repo →</a></div>`;
+      box.appendChild(c);
+    });
+    document.getElementById("github").hidden = false;
+  } catch (_) {}
+})();
+</script>
+</body>
+</html>
